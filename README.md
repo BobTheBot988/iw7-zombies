@@ -43,13 +43,23 @@ Run the audit again, then test Zombies in Spaceland, including pistol fire and s
 
 ## Evidence and limits
 
-The reference installation used Steam app 292730, build 2715288, English, Fedora 45 and GE-Proton. The initial test included Campaign and the four map packs. With Multiplayer unchecked, a Proton file trace showed failed opens for 23 Multiplayer fastfiles. Adding those files allowed Zombies to load. A subsequent trace showed 11 missing streamed sound banks. The list includes their 11 matching loaded banks too. Coverage of every audio cue and DLC map remains unverified. This is a working starting set, not a proven minimum.
+The reference installation used Steam app 292730, build 2715288, English, Fedora 45 and GE-Proton. The initial test included Campaign and the four map packs. With Multiplayer unchecked, a Proton file trace showed failed opens for 23 Multiplayer fastfiles. Adding those files allowed Zombies to load. A subsequent trace showed 11 missing streamed sound banks. The list includes their 11 matching loaded banks too. The exact minimum file set and coverage of every audio cue remain unverified.
 
 ### Is Campaign required?
 
-**Zombies in Spaceland worked under IW7-Mod with all 755 Campaign files outside the game directory.** The test used the 45 shared Multiplayer files listed above. The Proton file trace showed Spaceland assets (`cp_zmb.ff`) and no matching filenames from [Campaign 394620](https://steamdb.info/depot/394620/) or [Campaign English 537460](https://steamdb.info/depot/537460/).
+**All five Zombies maps loaded and were playable for a few minutes under IW7-Mod with all 755 Campaign files moved out of the game directory.** The test used the 45 shared Multiplayer files listed above and all four DLC map packs.
 
-Steam still marked Campaign as installed during this test. A fresh installation with Campaign unchecked, the unmodified Steam client without Campaign, and the other Zombies maps remain untested. The installer leaves Campaign alone.
+| Map | Content | Short gameplay test |
+| --- | --- | --- |
+| Zombies in Spaceland | Base game | Passed |
+| Rave in the Redwoods | Sabotage | Passed |
+| Shaolin Shuffle | Continuum | Passed |
+| Attack of the Radioactive Thing | Absolution | Passed |
+| The Beast from Beyond | Retribution | Passed |
+
+For Spaceland, a Proton trace also showed the game accessing `cp_zmb.ff` and no matching filenames from [Campaign 394620](https://steamdb.info/depot/394620/) or [Campaign English 537460](https://steamdb.info/depot/537460/). The four DLC results come from gameplay observations.
+
+Steam still marked Campaign as installed during the tests. Later rounds, a fresh install with Campaign unchecked, and the unmodified Steam client without Campaign files remain untested. The installer leaves Campaign alone.
 
 To contribute evidence, share your build, language, installed components, map, and missing filenames in an issue. On Proton, temporarily use `PROTON_LOG=1 WINEDEBUG=+file %command%` in Steam launch options, reproduce the problem, then remove the option. Search `~/steam-292730.log` for `NtCreateFile` with `not found`. Optional probes are common. Please omit raw logs, account identifiers, QR codes and game data.
 
